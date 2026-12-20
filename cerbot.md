@@ -2,7 +2,7 @@
 
 ---
 
-[Certbot](https://certbot.eff.org/) 是一款由电子前沿基金会（EFF）开发的免费开源命令行工具，用来自动申请、部署和续期由 Let's Encrypt 提供的免费 SSL/TLS 证书，帮网站轻松开启 HTTPS 加密。 [[1](https://certbot.openssl.ac.cn/pages/about), [2](https://certbot.eff.org/), [3](https://www.runoob.com/http/ssl-certbot.html)]
+[Certbot](https://certbot.eff.org/) 是一款由电子前沿基金会（EFF）开发的免费开源命令行工具，用来自动申请、部署和续期由 Let's Encrypt 提供的免费 SSL/TLS 证书，帮网站轻松开启 HTTPS 加密。
 
 核心特点
 
