@@ -68,26 +68,46 @@ ln -sf /root/nginx-ssl-manager.sh /usr/local/bin/nsm
 
 ### 4. 一键安装命令（推荐）
 
-国外直连：
+### 直连（服务器能访问 GitHub）
+
+**curl：**
 
 ```
 curl -fsSL https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
 ```
 
-国内使用镜像：
+**wget：**
 
-```bash
-# https://ghproxy.net/ 代理
+```
+wget -qO- https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
+```
 
-curl -fsSL https://ghproxy.net/https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
+### 走代理（国内服务器，以 `ghproxy.net` 为例）
 
-# https://gh-proxy.com/ 代理
+注意：**两层都要加代理前缀**——外层下载 `install.sh` 时加前缀，同时通过 `GITHUB_PROXY` 把前缀传给 `install.sh` 内部使用。
 
-curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
+**curl：**
 
-# https://hub.gitmirror.com/ 代理
-curl -fsSL https://hub.gitmirror.com/https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
+```
+curl -fsSL https://ghproxy.net/https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo env GITHUB_PROXY="https://ghproxy.net/" bash
+```
 
+**wget：**
+
+```
+wget -qO- https://ghproxy.net/https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo env GITHUB_PROXY="https://ghproxy.net/" bash
+```
+
+这里用 `sudo env GITHUB_PROXY="..." bash` 而不是 `sudo GITHUB_PROXY="..." bash`，是因为 `env` 显式设置环境变量更稳妥，不受 `sudoers` 中 `env_reset` 配置的影响。
+
+****代理镜像****：
+
+```text
+https://ghproxy.net/
+
+https://gh-proxy.com/
+
+https://hub.gitmirror.com/
 ```
 
 ### 使用方法
