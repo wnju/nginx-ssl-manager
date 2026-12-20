@@ -43,7 +43,7 @@
 chmod +x /root/nginx-ssl-manager.sh
 ```
 
-### 3. 注册快捷命令（推荐）
+### 3. 注册快捷命令
 
 复制到 `/usr/local/bin` 并起个短名字，之后可用 `sudo nsm` 直接运行：
 
@@ -64,6 +64,30 @@ which nsm
 
 ```bash
 ln -sf /root/nginx-ssl-manager.sh /usr/local/bin/nsm
+```
+
+### 4. 一键安装命令（推荐）
+
+国外直连：
+
+```
+curl -fsSL https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
+```
+
+国内使用镜像：
+
+```bash
+# https://ghproxy.net/ 代理
+
+curl -fsSL https://ghproxy.net/https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
+
+# https://gh-proxy.com/ 代理
+
+curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
+
+# https://hub.gitmirror.com/ 代理
+curl -fsSL https://hub.gitmirror.com/https://raw.githubusercontent.com/wnju/nginx-ssl-manager/refs/heads/main/install.sh | sudo bash
+
 ```
 
 ### 使用方法
@@ -208,7 +232,7 @@ ln -sf /root/nginx-ssl-manager.sh /usr/local/bin/nsm
   unset all_proxy ALL_PROXY http_proxy https_proxy
   certbot renew --dry-run
   ```
-  
+
 - 若**需要代理**，安装 `PySocks`：
 
   ```bash
@@ -216,6 +240,3 @@ ln -sf /root/nginx-ssl-manager.sh /usr/local/bin/nsm
   # 若 certbot 使用独立 venv，用对应 pip：
   # /opt/certbot/bin/pip install pysocks
   ```
-- 
-
-
